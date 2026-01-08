@@ -1,0 +1,40 @@
+body {
+  font-family: sans-serif;
+  width: 400px;
+  padding: 10px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+textarea, input[type="text"] {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+#file-name {
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+#result {
+  border: 1px solid #ccc;
+  padding: 10px;
+  min-height: 100px;
+}

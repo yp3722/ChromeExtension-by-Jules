@@ -17,20 +17,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  upload.addEventListener('change', (event) => {
+  upload.addEventListener('change', async (event) => {
     const file = event.target.files[0];
     if (file && file.type === 'text/plain') {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        templateContent = e.target.result;
+      try {
+        templateContent = await file.text();
         fileNameDisplay.textContent = `Loaded file: ${file.name}`;
         // Store the file name and content
-        chrome.storage.local.set({
+        await chrome.storage.local.set({
           templateFileName: file.name,
           templateFileContent: templateContent
         });
-      };
-      reader.readAsText(file);
+      } catch (error) {
+        fileNameDisplay.textContent = 'Error reading file.';
+        console.error('Error reading file:', error);
+      }
     } else {
       fileNameDisplay.textContent = 'Please upload a .txt file.';
     }
